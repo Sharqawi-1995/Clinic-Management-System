@@ -1,223 +1,138 @@
 # 🏥 Clinic Management System
 
-A web-based **Clinic Management System** built with **Python, Django, HTML, CSS, and SQLite**. This application helps clinics efficiently manage patients, doctors, appointments, and user roles through a secure and user-friendly interface.
+A web-based system for managing a small multi-specialty clinic's patients, doctors, appointments, medical records, prescriptions and billing, to be built with **Python and Django**.
+
+> **Status:** Analysis and design phase. Implementation has not started. The features below are planned.
+
+The clinic is fictional, and only fictional patient data will be used in development and testing.
 
 ---
 
-## ✨ Features
+## 🗺️ Project Phases
 
-### 🔐 Authentication & Authorization
-
-* User Registration
-* Secure Password Hashing
-* Secure Login
-* Session-Based Authentication
-* Role-Based Login
-
-  * Admin
-  * Doctor
-  * Receptionist
-* Welcome Email After Successful Registration
-* Logout Functionality
-* Login Protection
+- [ ] **1. Business simulation and requirements** (in progress)
+- [ ] **2. Use case analysis**
+- [ ] **3. Database design (ERD)**
+- [ ] **4. System design and architecture**
+- [ ] **5. Implementation and testing**
 
 ---
 
-### 👨‍⚕️ Doctor Management
+## 👥 User Roles
 
-* Add New Doctor
-* Store Doctor Information
-* Doctor Profile Details
-* Doctor Schedule Management
-* Doctor Selection During Appointment Booking
+| Role | Planned responsibilities |
+|---|---|
+| Admin | Manage users and doctors, view totals |
+| Receptionist | Register patients, book, reschedule and cancel appointments, record payments |
+| Doctor | View appointments and patients, write medical records and prescriptions |
+| Patient | Book appointments, view visit summaries and prescriptions, view and pay bills |
 
 ---
+
+## 🔑 Staff Accounts
+
+Only the admin creates staff accounts. Patients are the only users who can sign up themselves.
+
+- When a staff member leaves, their account is deactivated, never deleted.
+- A replacement gets a new account and role. A doctor also gets a department and working hours.
+- A departing doctor's future appointments are reassigned within the department, or cancelled and the patients informed.
+- Past medical records stay under the original doctor's name.
+- The system owner creates a new admin account with `createsuperuser`.
+
+---
+
+## ✨ Planned Features
+
+### 🔐 Authentication and Access Control
+- Account registration, login and logout
+- Secure password hashing and session-based authentication
+- Role-based access, with medical records restricted to authorized users
+- Welcome email after registration
+- Log in with a unique email or phone number
+- Accounts for desk-registered patients are activated by a one-time link; the patient sets the password and completes their profile
+- Password reset by a one-time email link, with help from reception if access is lost
+- Optional phone number for recovery by SMS or WhatsApp code (sending is simulated)
 
 ### 🧑 Patient Management
+- Add, view, update and delete patients
+- Auto-generated patient ID
+- Search by name, patient ID or phone number, with pagination
 
-* Add Patient
-* Update Patient Information
-* Delete Patient
-* View Patient Records
-* Auto-Generated Patient ID
-* Search Patient by Name
-* Search Patient by Patient ID
-* Pagination for Patient Records
-* Success Messages After CRUD Operations
-
----
+### 👨‍⚕️ Doctor Management
+- Add doctors and view their profiles
+- Manage doctor schedules
 
 ### 📅 Appointment Management
+- Book an appointment with a doctor, date, time slot and reason for visit
+- Check that the slot is available before confirming
+- Reschedule or cancel an appointment (receptionists only)
 
-* Book Appointment
-* Assign Doctor
-* Select Appointment Date
-* Select Time Slot
-* Reason for Visit
-* Appointment Confirmation Message
+### 📋 Medical Records and Prescriptions
+- Record each visit in the patient's medical history
+- Issue prescriptions linked to a visit
+- Show patients a read-only visit summary (date, doctor, diagnosis and advice), with private notes hidden
 
----
+### 💳 Billing and Payments
+- Generate invoices
+- Record payments
+- Let patients pay bills online (simulated, no real money)
 
-### 📊 Role-Based Dashboards
-
-#### 👨‍💼 Admin Dashboard
-
-* View Total Patients
-* View Total Doctors
-* View Total Appointments
-* Manage Patients
-* Manage Doctors
-* Manage Appointments
-
-#### 👨‍⚕️ Doctor Dashboard
-
-* View Today's Appointments
-* View Assigned Patients
-
-#### 🧑‍💼 Reception Dashboard
-
-* Add Patients
-* Book Appointments
-* Manage Daily Clinic Operations
+### 📊 Dashboards and Reports
+- A dashboard for each role
+- Export patient records to PDF and CSV
 
 ---
 
-### 📄 Reports
+## 📏 Initial Business Rules
 
-* Export Patient Records to PDF
-* Export Patient Records to CSV
-
----
-
-### 🔍 Search & Navigation
-
-* Search Patients
-* Pagination
-* Dynamic Sidebar Based on User Role
+- The clinic is open Saturday to Thursday, 09:00–17:00.
+- Each appointment lasts 30 minutes.
+- A doctor cannot have two appointments in the same time slot.
 
 ---
 
-### 🎨 User Interface
+## 🚶 Walk-in Patients
 
-* Modern Dashboard Design
-* Separate Dashboards for Admin, Doctor and Receptionist
-* Clean Forms
-* Custom CSS Styling
-* Success & Error Messages
+A patient does not need an online account or a booking to be seen. The receptionist finds or creates their patient record and books the next free slot that day.
 
----
-
-## 🛠️ Technologies Used
-
-* Python 3.14
-* Django 5.2
-* HTML5
-* CSS3
-* SQLite3
-* Pillow
-* SMTP (Email Integration)
+- If no slot is free today, the receptionist offers the next available day.
+- An existing record is reused, to avoid duplicates.
+- Emergencies are referred to a hospital.
+- A patient can get an online account later, linked to the same record after an identity check.
 
 ---
 
-## 📂 Project Structure
+## 🛠️ Planned Technologies
 
-```text
-Clinic Management System/
-├── clinicproject/
-│   ├── clinicproject/
-│   ├── Patientrecordsystem/
-│   ├── doctors/
-│   ├── manage.py
-│   ├── db.sqlite3
-│   └── .gitignore
-├── README.md
-└── requirements.txt
-```
+- Python 3.14
+- Django 5.2
+- HTML5 and CSS3
+- SQLite3
+- Pillow
+- SMTP for email
 
 ---
 
-## 🚀 Installation
+## 📦 Deliverables
 
-### Clone the repository
+**Analysis and design**
+- Clinic profile and business scenario
+- Software Requirements Specification (SRS)
+- Use case documentation and diagram
+- Entity Relationship Diagram (ERD)
+- System architecture diagram
+- System design documentation
 
-```bash
-git clone https://github.com/Sharqawi-1995/Clinic-Management-System.git
-```
-
-### Go to the project folder
-
-```bash
-cd clinicproject
-```
-
-### Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Apply migrations
-
-```bash
-python manage.py migrate
-```
-
-### Run the development server
-
-```bash
-python manage.py runserver
-```
-
-Open your browser and visit:
-
-```
-http://127.0.0.1:8000/
-```
-
----
-
-## 📸 Screenshots
-
-### 🔐 Login Page
-
-![Login Page](clinicproject/screenshots/login.png)
-
----
-
-### 📊 Admin Dashboard
-
-![Admin Dashboard](clinicproject/screenshots/admin_dashboard.png)
-
----
-
-### 👨‍⚕️ Doctor Dashboard
-
-![Doctor Dashboard](clinicproject/screenshots/doctor_dashboard.png)
-
----
-
-### 👥 Manage Patients
-
-![Manage Patients](clinicproject/screenshots/manage_patient.png)
-
----
-
-### 📅 Book Appointment
-
-![Book Appointment](clinicproject/screenshots/book_appointment.png)
+**Implementation**
+- Working system, database and source code
+- Basic testing documentation
 
 ---
 
 ## 🔮 Future Enhancements
 
-* Doctor Schedule Availability
-* Slot Booking Validation
-* Prescription Module
-* Billing & Invoice Generation
-* Patient Medical History
-* Email Appointment Reminder
-* Analytics Dashboard
-* Online Payment Integration
-* Django REST API Integration
-
----
+- Email appointment reminders
+- Family accounts, so parents can manage their children's appointments and records
+- Analytics dashboard
+- Integration with a real payment gateway
+- REST API with Django REST Framework
