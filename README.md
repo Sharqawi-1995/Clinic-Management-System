@@ -109,8 +109,8 @@ A web-based **Clinic Management System** built with **Python, Django, HTML, CSS,
 
 ## 🛠️ Technologies Used
 
-* Python
-* Django
+* Python 3.14
+* Django 5.2
 * HTML5
 * CSS3
 * SQLite3
@@ -122,7 +122,7 @@ A web-based **Clinic Management System** built with **Python, Django, HTML, CSS,
 ## 📂 Project Structure
 
 ```text
-HEALTHCARE PROJECT/
+Clinic Management System/
 ├── clinicproject/
 │   ├── clinicproject/
 │   ├── Patientrecordsystem/
@@ -141,7 +141,7 @@ HEALTHCARE PROJECT/
 ### Clone the repository
 
 ```bash
-git clone https://github.com/Shazia-Rahman/clinic_management_system_django.git
+git clone https://github.com/Sharqawi-1995/Clinic-Management-System.git
 ```
 
 ### Go to the project folder
@@ -219,20 +219,5 @@ http://127.0.0.1:8000/
 * Analytics Dashboard
 * Online Payment Integration
 * Django REST API Integration
-* AI Chatbot Integration
 
 ---
-
-## 👩‍💻 Developed By
-
-**Shazia Rahman**
-
-Python & Django Developer
-
-This project was developed as a real-world Clinic Management System for small clinics and hospitals to simplify patient management, doctor management, appointment scheduling, and daily clinic operations.
-
----
-
-## Support
-
-If you found this project useful, please consider giving it a ⭐ on GitHub.
