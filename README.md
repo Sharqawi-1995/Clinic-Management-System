@@ -10,10 +10,10 @@ The clinic is fictional, and only fictional patient data will be used in develop
 
 ## 🗺️ Project Phases
 
-- [ ] **1. Business simulation and requirements** (in progress)
-- [ ] **2. Use case analysis**
-- [ ] **3. Database design (ERD)**
-- [ ] **4. System design and architecture**
+- [x] **1. Business simulation and requirements**
+- [x] **2. Use case analysis**
+- [x] **3. Database design (ERD)**
+- [x] **4. System design and architecture**
 - [ ] **5. Implementation and testing**
 
 ---
@@ -47,7 +47,7 @@ Only the admin creates staff accounts. Patients are the only users who can sign 
 - Account registration, login and logout
 - Secure password hashing and session-based authentication
 - Role-based access, with medical records restricted to authorized users
-- Welcome email after registration
+- Welcome message by email or SMS after registration
 - Log in with a unique email or phone number
 - Accounts for desk-registered patients are activated by a one-time link; the patient sets the password and completes their profile
 - Password reset by a one-time email link, with help from reception if access is lost
